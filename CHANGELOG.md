@@ -4,6 +4,11 @@
 
 ### Added
 
+- **The vocabulary written as a list in config.toml**: `vocabulary = ["Hermez",
+  "Kubernetes", "pull request"]` is read as well as the comma-separated string, and its
+  words go to faster-whisper as hotwords like the others. Saved again from the settings
+  window (**Words** → **Vocabulary**), it is written back as the string. A test now checks,
+  without numpy, that the configured words make the hotwords pushed into the decoder.
 - **Paste or copy the last dictation from the tray** (Wispr Flow's *paste last transcript*
   and *copy last transcript*): the tray menu now holds **Paste the last dictation
   (Shift+Super+J)**, which types it at the cursor of the window you were in, and **Copy the

@@ -48,6 +48,15 @@ class LoadTest(unittest.TestCase):
         self.assertEqual(config["model"]["name"], config_module.DEFAULTS["model"]["name"])
         self.assertEqual(config["overlay"], config_module.DEFAULTS["overlay"])
 
+    def test_the_vocabulary_may_be_a_list(self):
+        config = config_module.load(self.write(
+            '[model]\nvocabulary = ["Animalink", " Kubernetes ", "", "pull request"]\n'))
+        self.assertEqual(config["model"]["vocabulary"], "Animalink, Kubernetes, pull request")
+
+    def test_the_vocabulary_as_a_string_is_left_alone(self):
+        config = config_module.load(self.write('[model]\nvocabulary = "Animalink, Kubernetes"\n'))
+        self.assertEqual(config["model"]["vocabulary"], "Animalink, Kubernetes")
+
     def test_every_expected_section_is_there(self):
         config = config_module.load(Path("/nonexistent"))
         self.assertEqual(

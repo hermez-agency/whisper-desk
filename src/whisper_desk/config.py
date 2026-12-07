@@ -54,7 +54,8 @@ DEFAULTS: dict[str, Any] = {
         "beam_size": 5,
         "initial_prompt": "",
         # Terms the model mangles: proper nouns, tools, domain jargon.
-        # A plain comma-separated list, pushed into the decoder.
+        # A plain comma-separated list (a TOML array is read too), pushed
+        # into the decoder.
         "vocabulary": "",
         # Feeds the end of what was just dictated back to the model: a sentence
         # isolated by the as-you-go splitting gets its context back.
@@ -165,6 +166,12 @@ def load(path: Path | None = None) -> dict[str, Any]:
         return _merge(DEFAULTS, {})
     with path.open("rb") as handle:
         user = tomllib.load(handle)
+    vocabulary = user.get("model", {}).get("vocabulary")
+    # A TOML array is the natural way to write a list of words; the rest of the
+    # code, the settings window included, reads the comma-separated string.
+    if isinstance(vocabulary, list):
+        user["model"]["vocabulary"] = ", ".join(str(term).strip() for term in vocabulary
+                                                if str(term).strip())
     return _merge(DEFAULTS, user)
 
 

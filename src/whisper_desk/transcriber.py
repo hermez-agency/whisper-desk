@@ -302,6 +302,10 @@ class Transcriber:
             parts.append(context.strip()[-CONTEXT_CHARS:])
         return " ".join(part for part in parts if part) or None
 
+    def hotwords(self) -> str | None:
+        """The vocabulary, as faster-whisper puts it in the decoder prompt."""
+        return str(self.config["vocabulary"]).strip() or None
+
     def _language(self, audio: Any) -> str | None:
         """The language to transcribe this sentence in, None to let Whisper tell."""
         allowed = languages(self.config["language"])
@@ -337,7 +341,7 @@ class Transcriber:
             initial_prompt=self.prompt(context),
             # Domain terms, pushed into the decoder prompt: without them,
             # "repos GitHub" comes back as "ripos" and "in Chrome" as "Inchrom".
-            hotwords=str(self.config["vocabulary"]).strip() or None,
+            hotwords=self.hotwords(),
             vad_filter=True,
             condition_on_previous_text=False,
         )
