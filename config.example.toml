@@ -23,7 +23,8 @@ language = "fr"          # ISO 639-1 code, "fr, en" for either of two, or "auto"
 beam_size = 5
 # Priming sentence given to the model (style, general context):
 initial_prompt = ""
-# Terms the model mangles — proper nouns, tools, jargon — separated by commas.
+# Terms the model mangles — proper nouns, tools, jargon — separated by commas
+# (or as a list: vocabulary = ["Hermez", "Kubernetes"]).
 # They are pushed into the decoder for every sentence.
 vocabulary = ""
 # Feeds the end of what was just dictated back to the model: a sentence isolated

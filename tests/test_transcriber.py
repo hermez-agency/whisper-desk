@@ -137,6 +137,15 @@ class PromptTest(unittest.TestCase):
         transcriber = Transcriber(settings(context=False))
         self.assertIsNone(transcriber.prompt("we should add"))
 
+    def test_the_configured_words_make_the_hotwords(self):
+        transcriber = Transcriber(settings(vocabulary=" Animalink, Kubernetes, pull request "))
+        hotwords = transcriber.hotwords()
+        for word in ("Animalink", "Kubernetes", "pull request"):
+            self.assertIn(word, hotwords)
+
+    def test_without_a_vocabulary_there_are_no_hotwords(self):
+        self.assertIsNone(Transcriber(settings(vocabulary="  ")).hotwords())
+
 
 class TranscribeTest(unittest.TestCase):
     def transcribe(self, segments, pcm=b"\x01\x02" * 800, context="", **overrides):
